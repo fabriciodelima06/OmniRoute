@@ -450,6 +450,11 @@
       "configSource": "maxai",
       "provider": "maxai"
     },
+    "mhub": {
+      "className": "MyHubExecutor",
+      "configSource": "<custom-config>",
+      "provider": "myhub"
+    },
     "minimax-code": {
       "className": "MinimaxCodeExecutor",
       "configSource": "<custom-config>",
@@ -474,6 +479,11 @@
       "className": "MuseSparkWebExecutor",
       "configSource": "<custom-config>",
       "provider": "muse-spark-web"
+    },
+    "myhub": {
+      "className": "MyHubExecutor",
+      "configSource": "<custom-config>",
+      "provider": "myhub"
     },
     "nlpcloud": {
       "className": "NlpCloudExecutor",
@@ -731,6 +741,6 @@
       "provider": "zai-web"
     }
   },
-  "keyCount": 146,
+  "keyCount": 148,
   "sharedInstances": []
 }

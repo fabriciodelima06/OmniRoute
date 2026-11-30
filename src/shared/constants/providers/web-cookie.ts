@@ -205,6 +205,21 @@ export const WEB_COOKIE_PROVIDERS = {
       "Paste your token cookie and email separated by a space: open DevTools → Application → Cookies → .innerai.com, copy the token value, then append a space and your Inner.ai login email. Example: eyJhbG... user@example.com",
     toolCalling: "emulated",
   },
+  myhub: {
+    id: "myhub",
+    serviceKinds: ["llm"],
+    alias: "mhub",
+    name: "MyHUB.IA (Subscription)",
+    icon: "auto_awesome",
+    color: "#14B8A6",
+    textIcon: "MH",
+    website: "https://myhub.ia.br",
+    subscriptionRisk: true,
+    riskNoticeVariant: "webCookie",
+    authHint:
+      "Paste your __client cookie value: log in at myhub.ia.br, open DevTools → Application → Cookies → https://clerk.myhub.ia.br and copy __client (a full Cookie header containing __client=... also works).",
+    toolCalling: "emulated",
+  },
   "adapta-web": {
     id: "adapta-web",
     serviceKinds: ["llm"],

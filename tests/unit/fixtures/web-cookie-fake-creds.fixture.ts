@@ -26,6 +26,7 @@ export const FAKE_CREDS: Record<string, string> = {
   "t3-web": "fake-audit-sweep",
   "inner-ai": "fake-audit-sweep user@example.com",
   "adapta-web": "__client=fake-audit-sweep",
+  myhub: "__client=fake-audit-sweep",
   huggingchat: "hf-chat=fake-audit-sweep",
   "poe-web": "p-b=fake-audit-sweep",
   "venice-web": "fake-audit-sweep",

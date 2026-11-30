@@ -1,5 +1,5 @@
 // Web-cookie provider key validators (part B): muse-spark-web, adapta-web, claude-web, gemini-web,
-// copilot-web, t3-web, jules, devin (cloud-agent), inner-ai. Extracted from validation.ts (god-file
+// copilot-web, t3-web, jules, devin (cloud-agent), inner-ai, myhub. Extracted from validation.ts (god-file
 // decomposition) — top-level functions with no dispatcher-state captures; behavior is byte-identical
 // to the inline defs.
 import { spawn } from "child_process";
@@ -18,6 +18,7 @@ import {
   decodeJwtClaims,
 } from "@omniroute/open-sse/executors/copilot-m365-connection.ts";
 import { normalizeGeminiValidationCookie } from "@omniroute/open-sse/utils/geminiCookies.ts";
+import { extractClientCookie as extractMyHubClientCookie } from "@omniroute/open-sse/executors/myhub.ts";
 import {
   looksLikeJwt,
   resolveSyntxToken,
@@ -783,6 +784,54 @@ export async function validateInnerAiProvider({ apiKey }: any) {
         valid: false,
         error:
           "Token does not look like an Inner.ai session token — re-paste from DevTools → Cookies → .innerai.com",
+      };
+    }
+
+    return { valid: true, error: null };
+  } catch (error: any) {
+    return toValidationErrorResult(error);
+  }
+}
+
+export async function validateMyHubProvider({ apiKey, providerSpecificData = {} }: any) {
+  try {
+    const clientCookie = extractMyHubClientCookie(typeof apiKey === "string" ? apiKey : "");
+    if (!clientCookie) {
+      return { valid: false, error: "Paste your __client cookie from clerk.myhub.ia.br" };
+    }
+
+    const response = await validationRead(
+      "https://clerk.myhub.ia.br/v1/client?_clerk_js_version=5",
+      {
+        headers: applyCustomUserAgent(
+          {
+            Cookie: `__client=${clientCookie}`,
+            "User-Agent":
+              "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            Origin: "https://myhub.ia.br",
+            Referer: "https://myhub.ia.br/",
+          },
+          providerSpecificData
+        ),
+      }
+    );
+
+    if (response.status === 401 || response.status === 403) {
+      return {
+        valid: false,
+        error: "Invalid or expired __client cookie — re-paste it from clerk.myhub.ia.br",
+      };
+    }
+    if (!response.ok) {
+      return { valid: false, error: `MyHub Clerk returned HTTP ${response.status}` };
+    }
+
+    const body = await response.json().catch(() => null);
+    const sessions: Array<{ id: string; status: string }> = body?.response?.sessions ?? [];
+    if (!sessions.some((s) => s.status === "active")) {
+      return {
+        valid: false,
+        error: "No active MyHub session — log in at myhub.ia.br and re-paste the __client cookie",
       };
     }
 

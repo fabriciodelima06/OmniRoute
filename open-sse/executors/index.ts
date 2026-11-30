@@ -138,6 +138,8 @@ const lazyExecutors: Record<string, () => Promise<BaseExecutor>> = {
   t3chat: () => import("./t3-chat-web.ts").then((m) => new m.T3ChatWebExecutor()), // Alias
   "inner-ai": () => import("./inner-ai.ts").then((m) => new m.InnerAiExecutor()),
   "in-ai": () => import("./inner-ai.ts").then((m) => new m.InnerAiExecutor()), // Alias
+  myhub: () => import("./myhub.ts").then((m) => new m.MyHubExecutor()),
+  mhub: () => import("./myhub.ts").then((m) => new m.MyHubExecutor()), // Alias
   huggingchat: () => import("./huggingchat.ts").then((m) => new m.HuggingChatExecutor()),
   hc: () => import("./huggingchat.ts").then((m) => new m.HuggingChatExecutor()), // Alias
   "yuanbao-web": () => import("./yuanbao-web.ts").then((m) => new m.YuanbaoWebExecutor()),

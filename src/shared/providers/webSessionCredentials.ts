@@ -197,6 +197,13 @@ export const WEB_SESSION_CREDENTIAL_REQUIREMENTS = {
     acceptsFullCookieHeader: true,
     storageKeys: ["cookie", "__client"],
   },
+  myhub: {
+    kind: "cookie",
+    credentialName: "__client",
+    placeholder: "__client=... (cookie from clerk.myhub.ia.br)",
+    acceptsFullCookieHeader: true,
+    storageKeys: ["cookie", "__client"],
+  },
   "inner-ai": {
     kind: "cookie",
     credentialName: "token + email",

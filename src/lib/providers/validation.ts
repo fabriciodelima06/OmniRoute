@@ -49,6 +49,7 @@ import {
   validateJulesProvider,
   validateDevinCloudAgentProvider,
   validateInnerAiProvider,
+  validateMyHubProvider,
   validateNotionWebProvider,
   validateSyntxProvider,
 } from "./validation/webProvidersB";
@@ -380,6 +381,7 @@ export async function validateProviderApiKey({
     "blackbox-web": validateBlackboxWebProvider,
     "muse-spark-web": validateMuseSparkWebProvider,
     "inner-ai": validateInnerAiProvider,
+    myhub: validateMyHubProvider,
     "adapta-web": validateAdaptaWebProvider,
     "tinycms-web": validateTinyCmsWebProvider,
     "claude-web": validateClaudeWebProvider,
